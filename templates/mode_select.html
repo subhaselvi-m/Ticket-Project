@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-image: url('/static/images/t.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    /* Full page centering */
+    .hero-section {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .mode-container {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 1100px;
+        margin-top: 40px;
+    }
+
+    .mode-card {
+        width: 300px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        padding: 40px 20px;
+        text-decoration: none !important;
+        transition: 0.3s;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        border: 2px solid transparent;
+    }
+
+    /* Professional Circle styling */
+    .icon-circle {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 3.5rem; /* Logo size inside circle */
+        border: 4px solid #f8f9fa;
+        line-height: 0; /* Ensures logo stays center */
+    }
+
+    .bus-circle { background: #e7f1ff; color: #0d6efd; }
+    .train-circle { background: #e9f5ee; color: #198754; }
+    .flight-circle { background: #fff9e6; color: #ffc107; }
+
+    .mode-card:hover { transform: translateY(-10px); }
+    .bus-card:hover { border-color: #0d6efd; }
+    .train-card:hover { border-color: #198754; }
+    .flight-card:hover { border-color: #ffc107; }
+</style>
+
+<div class="hero-section">
+    <h1 class="fw-bold text-dark">Welcome to Ticket Optimizer</h1>
+    <p class="text-muted">Select your preferred mode of transport to continue</p>
+
+    <div class="mode-container">
+        <a href="/trip-details/bus" class="mode-card bus-card text-center">
+            <div class="icon-circle bus-circle shadow-sm">
+                <i class="bi bi-bus-front"></i>
+            </div>
+            <h4 class="fw-bold text-dark">BUS</h4>
+            <p class="text-muted small">Affordable & Flexible Travels</p>
+            <div class="text-primary fw-bold mt-3">Select Bus →</div>
+        </a>
+
+        <a href="/trip-details/train" class="mode-card train-card text-center">
+            <div class="icon-circle train-circle shadow-sm">
+                <i class="bi bi-train-front"></i>
+            </div>
+            <h4 class="fw-bold text-dark">TRAIN</h4>
+            <p class="text-muted small">Fast & Comfort Rail Journey</p>
+            <div class="text-success fw-bold mt-3">Select Train →</div>
+        </a>
+
+        <a href="/trip-details/flight" class="mode-card flight-card text-center">
+            <div class="icon-circle flight-circle shadow-sm">
+                <i class="bi bi-airplane"></i>
+            </div>
+            <h4 class="fw-bold text-dark">FLIGHT</h4>
+            <p class="text-muted small">Premium Air Services</p>
+            <div class="text-warning fw-bold mt-3">Select Flight →</div>
+        </a>
+    </div>
+</div>
+{% endblock %}

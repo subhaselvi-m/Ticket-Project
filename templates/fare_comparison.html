@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Dashboard | Dynamic Fare Optimizer{% endblock %}
+
+{% block content %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+    :root {
+        --deep-navy: #0f172a;
+        --royal-blue: #2563eb;
+        --glass: rgba(255, 255, 255, 0.95);
+        --success-pill: #dcfce7;
+    }
+
+    body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+
+    /* Header Styling */
+    .dashboard-banner {
+        background: linear-gradient(135deg, var(--deep-navy) 0%, #1e40af 100%);
+        padding: 60px 0 100px;
+        color: white;
+        clip-path: ellipse(150% 100% at 50% 0%);
+    }
+
+    /* Floating Metric Cards */
+    .metric-wrapper { margin-top: -60px; }
+
+    .analysis-card {
+        background: white;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .analysis-card:hover { transform: translateY(-5px); }
+
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    /* Table Styling */
+    .data-table-container {
+        background: white;
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+    }
+
+    .custom-table { border-collapse: separate; border-spacing: 0 12px; width: 100%; }
+    .custom-table thead th { 
+        background: transparent; 
+        color: #64748b; 
+        text-transform: uppercase; 
+        font-size: 0.75rem; 
+        font-weight: 700;
+        border: none;
+        padding: 10px 20px;
+    }
+
+    .custom-table tbody tr { 
+        background: #fff; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        border-radius: 15px;
+        transition: all 0.2s;
+    }
+    
+    .custom-table tbody tr:hover { background: #f1f5f9; }
+
+    .custom-table td { padding: 20px; border: none; }
+    .custom-table td:first-child { border-radius: 15px 0 0 15px; }
+    .custom-table td:last-child { border-radius: 0 15px 15px 0; }
+
+    /* Chart Section */
+    .chart-box {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        margin-top: 40px;
+    }
+
+    .badge-pill-custom {
+        padding: 6px 14px;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+</style>
+
+<div class="dashboard-banner text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-3">Analysis Dashboard</h1>
+        <p class="opacity-75 lead">Real-time savings analysis and price fluctuation insights</p>
+    </div>
+</div>
+
+<div class="container main-content">
+    <div class="row g-4 metric-wrapper">
+        <div class="col-md-3">
+            <div class="card analysis-card p-4">
+                <div class="icon-box bg-success text-white"><i class="fas fa-wallet"></i></div>
+                <h6 class="text-muted small fw-bold">TOTAL SAVINGS</h6>
+                <h3 class="fw-bold text-success">₹{{ "%.2f" % total_savings }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card analysis-card p-4">
+                <div class="icon-box bg-primary text-white"><i class="fas fa-tags"></i></div>
+                <h6 class="text-muted small fw-bold">BASE FARE TOTAL</h6>
+                <h3 class="fw-bold">₹{{ "%.2f" % total_base_fare }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card analysis-card p-4">
+                <div class="icon-box bg-warning text-dark"><i class="fas fa-receipt"></i></div>
+                <h6 class="text-muted small fw-bold">TOTAL PAID</h6>
+                <h3 class="fw-bold">₹{{ "%.2f" % total_paid_amount }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card analysis-card p-4">
+                <div class="icon-box bg-info text-white"><i class="fas fa-chart-line"></i></div>
+                <h6 class="text-muted small fw-bold">AVG. DIFFERENCE</h6>
+                <h3 class="fw-bold text-info">₹{{ "%.2f" % total_difference }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-box shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0">Fare Trends Visualization</h4>
+            <!-- <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-secondary active">Bar Chart</button>
+                <button class="btn btn-outline-secondary">Area View</button>
+            </div> -->
+        </div>
+        <div style="height: 400px;">
+            <canvas id="fareChart"></canvas>
+        </div>
+    </div>
+
+    <div class="data-table-container mt-5">
+        <h4 class="fw-bold mb-4">Detailed Breakdown</h4>
+        <div class="table-responsive">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th>Booking info</th>
+                        <th>Route</th>
+                        <th>Status & Mode</th>
+                        <th>Price Analysis</th>
+                        <!-- <th>Savings</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comparison in fare_comparisons %}
+                    <tr>
+                        <td>
+                            <span class="fw-bold text-dark">#{{ comparison.booking_id }}</span><br>
+                            <small class="text-muted">{{ comparison.booking_time.strftime('%d %b %Y') }}</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <span class="fw-semibold">{{ comparison.source }}</span>
+                                <i class="fas fa-long-arrow-alt-right mx-2 text-primary"></i>
+                                <span class="fw-semibold">{{ comparison.destination }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge-pill-custom bg-light border text-dark me-2">
+                                <i class="fas fa-{{ 'bus' if comparison.mode == 'bus' else 'train' }}"></i> {{ comparison.mode.upper() }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="small">Booked: <span class="fw-bold">₹{{ "%.2f"|format(comparison.booked_fare) }}</span></div>
+                            <div class="small text-muted">Current: ₹{{ "%.2f"|format(comparison.current_fare) }}</div>
+                        </td>
+                        <!-- <td>
+                            {% if comparison.savings > 0 %}
+                                <span class="text-success fw-bold">+₹{{ "%.2f"|format(comparison.savings) }}</span>
+                                <i class="fas fa-caret-up text-success ms-1"></i>
+                            {% else %}
+                                <span class="text-muted fw-bold">₹0.00</span>
+                            {% endif %}
+                        </td> -->
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('fareChart').getContext('2d');
+        
+        let vehicleNames = {{ chart_data.vehicle_names | tojson }};
+        let bookedFares = {{ chart_data.booked_fares | tojson }};
+        let currentFares = {{ chart_data.current_fares | tojson }};
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: vehicleNames,
+                datasets: [{
+                    label: 'Amount Paid',
+                    data: bookedFares,
+                    backgroundColor: '#2563eb',
+                    borderRadius: 10,
+                }, {
+                    label: 'Market Price',
+                    data: currentFares,
+                    backgroundColor: '#e2e8f0',
+                    borderRadius: 10,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { usePointStyle: true } }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

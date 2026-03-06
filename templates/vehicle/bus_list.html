@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Available Buses{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .results-header {
+        background: white;
+        padding: 30px 0;
+        border-bottom: 1px solid #e2e8f0;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .route-badge {
+        background: #e0eaff;
+        color: #0052cc;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .bus-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .bus-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        border-color: #0052cc;
+    }
+
+    .bus-name {
+        color: #1a202c;
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+
+    .time-slot {
+        font-weight: 700;
+        color: #2d3748;
+        font-size: 1.05rem;
+    }
+
+    .duration-line {
+        position: relative;
+        height: 2px;
+        background: #cbd5e0;
+        width: 100px;
+        margin: 0 15px;
+    }
+
+    .duration-line::after {
+        content: '\F131'; /* Bootstrap bus icon */
+        font-family: 'bootstrap-icons';
+        position: absolute;
+        top: -10px;
+        left: 40%;
+        background: white;
+        padding: 0 5px;
+        color: #718096;
+    }
+
+    .fare-tag {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2f855a;
+    }
+
+    .select-btn {
+        background: #0052cc;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .select-btn:hover {
+        background: #0043a8;
+        box-shadow: 0 6px 15px rgba(0, 82, 204, 0.3);
+    }
+
+    .amenity-icon {
+        color: #a0aec0;
+        margin-right: 12px;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="results-header">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div>
+            <span class="text-muted small fw-bold">SEARCH RESULTS</span>
+            <h4 class="fw-800 mt-1 mb-0">{{ source }} <i class="bi bi-arrow-right text-primary mx-2"></i> {{ destination }}</h4>
+        </div>
+        <div class="route-badge shadow-sm">
+            <i class="bi bi-calendar3 me-2"></i> {{ buses[0].date if buses else 'Selected Date' }}
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    {% for b in buses %}
+    <div class="bus-card p-4">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="bus-name">{{ b.name }}</span>
+                    <span class="badge bg-light text-dark ms-2 border">A/C Sleeper</span>
+                </div>
+                <div class="d-flex text-muted small">
+                    <i class="bi bi-star-fill text-warning me-1"></i> 4.2 | 120 Ratings
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex align-items-center justify-content-center">
+                <div class="text-center">
+                    <div class="time-slot">{{ b.start_time }}</div>
+                    <div class="small text-muted">{{ source }}</div>
+                </div>
+                
+                <div class="duration-line d-none d-md-block"></div>
+                
+                <div class="text-center">
+                    <div class="time-slot">{{ b.end_time }}</div>
+                    <div class="small text-muted">{{ destination }}</div>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-end border-start">
+                <div class="text-muted small mb-1">Starting from</div>
+                <div class="fare-tag mb-3">₹{{ b.dynamic_fare }}</div>
+                
+                <form action="/select-seat/bus/{{ b.id }}" method="GET">
+                    <input type="hidden" name="fare" value="{{ b.dynamic_fare }}">
+                    <button class="select-btn">
+                        SELECT SEAT <i class="bi bi-chevron-right ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mt-3 pt-3 border-top">
+            <div class="col-12 d-flex">
+                <span class="amenity-icon"><i class="bi bi-wifi"></i> WiFi</span>
+                <span class="amenity-icon"><i class="bi bi-battery-charging"></i> Charging Point</span>
+                <span class="amenity-icon"><i class="bi bi-water"></i> Water Bottle</span>
+                <span class="amenity-icon"><i class="bi bi-shield-check"></i> Verified</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if buses|length == 0 %}
+    <div class="text-center mt-5 py-5 bg-white rounded-4 shadow-sm">
+        <img src="https://cdn-icons-png.flaticon.com/512/6195/6195678.png" width="120" class="mb-4 opacity-50">
+        <h4 class="text-muted">No buses available on this route</h4>
+        <p class="text-muted">Try searching for a different date or nearby cities.</p>
+        <a href="/" class="btn btn-primary mt-3 rounded-pill px-4">Go Back to Search</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

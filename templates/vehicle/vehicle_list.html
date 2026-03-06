@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Available {{ mode|capitalize }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h3 class="fw-bold text-uppercase">
+            <span class="text-primary">{{ source }}</span> 
+            <i class="bi bi-arrow-right mx-3 text-muted"></i> 
+            <span class="text-primary">{{ destination }}</span>
+        </h3>
+        <div class="badge bg-dark px-3 py-2 shadow-sm">
+            {{ mode|upper }} SERVICES 
+        </div>
+    </div>
+
+    <div class="row">
+        {% if vehicles %}
+            {% for v in vehicles %}
+                {% if mode == 'train' %}
+                    <div class="col-12">
+                        <div class="card mb-4 shadow-sm border-0 p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="fw-bold mb-0 text-primary">{{ v.id }} - {{ v.name }} <i class="bi bi-chevron-right small"></i></h5>
+                                <div><span class="badge bg-light text-dark border">⭐ {{ v.rating|default('4.0') }}</span></div>
+                            </div>
+                            
+                            <div class="row text-center mb-3">
+                                <div class="col-4">
+                                    <div class="fw-bold h5 mb-0">{{ v.start_time }}</div>
+                                    <small class="text-muted">{{ source }}</small>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-muted">Travel Time</small>
+                                    <hr class="my-1">
+                                </div>
+                                <div class="col-4">
+                                    <div class="fw-bold h5 mb-0">{{ v.end_time }}</div>
+                                    <small class="text-muted">{{ destination }}</small>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <a href="/passenger-info?vehicle_id={{ v.id }}&fare={{ v.sl_fare }}" class="text-decoration-none text-dark">
+                                        <div class="p-2 border rounded bg-warning bg-opacity-10 h-100">
+                                            <div class="d-flex justify-content-between"><b>SL</b> <b>₹{{ v.sl_fare }}</b></div>
+                                            <div class="text-danger fw-bold small">WL {{ range(10, 99)|random }}</div>
+                                            <small class="text-warning" style="font-size: 0.7rem;">Booking Open</small>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a href="/passenger-info?vehicle_id={{ v.id }}&fare={{ v.tatkal_fare }}" class="text-decoration-none text-dark">
+                                        <div class="p-2 border rounded bg-success bg-opacity-10 h-100">
+                                            <div class="d-flex justify-content-between"><b>SL <span class="badge bg-success" style="font-size: 0.5rem;">Tatkal</span></b> <b>₹{{ v.tatkal_fare }}</b></div>
+                                            <div class="text-danger fw-bold small">WL {{ range(5, 40)|random }}</div>
+                                            <small class="text-success" style="font-size: 0.7rem;">Fair Chance</small>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a href="/passenger-info?vehicle_id={{ v.id }}&fare={{ v.dynamic_fare }}" class="text-decoration-none text-dark">
+                                        <div class="p-2 border rounded bg-light shadow-sm h-100">
+                                            <div class="d-flex justify-content-between"><b>3A</b> <b>₹{{ v.dynamic_fare }}</b></div>
+                                            <div class="text-success fw-bold small">Available {{ v.seats_available }}</div>
+                                            <small class="text-muted" style="font-size: 0.7rem;">Click to Book</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                {% else %}
+                    <div class="col-12 mb-3">
+                        <div class="card shadow-sm border-0" style="border-left: 5px solid #0d6efd !important;">
+                            <div class="card-body d-flex justify-content-between align-items-center row">
+                                <div class="col-md-4">
+                                    <h5 class="fw-bold mb-1 text-dark">{{ v.name }}</h5>
+                                    <p class="mb-0 text-muted small">
+                                        <i class="bi bi-clock"></i> {{ v.departure_time }} → {{ v.arrival_time }}
+                                    </p>
+                                </div>
+
+                                <div class="col-md-4 text-center">
+                                    <p class="mb-1 small text-muted fw-bold text-uppercase">Seat Status</p>
+                                    <p class="mb-0 h6">
+                                        <span class="text-danger fw-bold">{{ v.seats_booked }}</span> Booked / 
+                                        <span class="text-success fw-bold">{{ v.seats_available }}</span> Available
+                                    </p>
+                                    <div class="progress mt-2 mx-auto" style="height: 6px; width: 70%;">
+                                        {% set total = v.seats_booked + v.seats_available %}
+                                        {% set percent = (v.seats_booked / total * 100) if total > 0 else 0 %}
+                                        <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="{{ percent|round|int }}" aria-valuemin="0" aria-valuemax="100" data-width="{{ percent|round|int }}"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 text-end">
+                                    <h5 class="fw-bold text-success mb-1">₹ {{ v.dynamic_fare }}</h5>
+                                    <a href="/select-seat/{{ mode }}/{{ v.id }}?fare={{ v.dynamic_fare }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                                        Select Seat
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="card shadow-sm border-0 p-5">
+                    <i class="bi bi-exclamation-circle text-warning display-1 mb-3"></i>
+                    <h2 class="fw-bold text-muted">No {{ mode | capitalize }} Available</h2>
+                    <p class="text-muted">Sorry, we couldn't find any {{ mode }}s for this route.</p>
+                    <div class="mt-3">
+                        <a href="/trip-details/{{ mode }}" class="btn btn-outline-primary rounded-pill">
+                            <i class="bi bi-arrow-left"></i> Change Route
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

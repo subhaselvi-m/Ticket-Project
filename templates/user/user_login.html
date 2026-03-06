@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}User Login | SmartFare{% endblock %}
+
+{% block content %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    /* 1. BACKGROUND SETUP */
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                    url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat fixed !important;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* 2. CLEAN HEADER (Removing Ticket Optimizer overlap) */
+    .top-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+    }
+
+    .brand-logo {
+        color: white;
+        font-size: 26px;
+        font-weight: 800;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand-logo i {
+        background: #3b82f6;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .header-right {
+        display: flex;
+        gap: 15px;
+    }
+
+    .nav-btn {
+        padding: 10px 22px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-back { background: rgba(255, 255, 255, 0.1); color: white; }
+    .btn-logout { background: #ef4444; color: white; border: none; }
+    .nav-btn:hover { transform: translateY(-3px); opacity: 0.9; color: white; }
+
+    /* 3. LOGIN CARD */
+    .login-wrapper {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 50px;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 1100px;
+        height: 580px;
+        background: white;
+        border-radius: 40px;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-left {
+        flex: 1.1;
+        padding: 60px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-left h2 { font-weight: 800; font-size: 2.3rem; color: #0f172a; margin-bottom: 10px; }
+    .subtitle { color: #64748b; margin-bottom: 35px; font-size: 15px; }
+
+    .input-box { position: relative; margin-bottom: 20px; }
+    .input-box i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+    
+    .form-input {
+        width: 100%;
+        padding: 16px 20px 16px 55px;
+        border-radius: 18px;
+        border: 2px solid #f1f5f9;
+        background: #f8fafc;
+        transition: 0.3s;
+        outline: none;
+    }
+
+    .form-input:focus { border-color: #3b82f6; background: white; }
+
+    .btn-signin {
+        background: #0f172a;
+        color: white;
+        padding: 16px;
+        border-radius: 18px;
+        font-weight: 700;
+        border: none;
+        width: 100%;
+        margin-top: 10px;
+        transition: 0.4s;
+    }
+
+    .btn-signin:hover { background: #3b82f6; }
+
+    .login-right {
+        flex: 0.9;
+        background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.6)),
+                    url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: white;
+    }
+
+    .login-right h1 { font-weight: 800; font-size: 2.8rem; line-height: 1.1; margin-bottom: 15px; }
+</style>
+
+<div class="top-header">
+    <a href="/" class="brand-logo">
+        <i class="fas fa-bus-simple"></i> SmartFare
+    </a>
+    <div class="header-right">
+        <a href="javascript:history.back()" class="nav-btn btn-back"><i class="fas fa-arrow-left me-2"></i> Back</a>
+        <a href="/logout" class="nav-btn btn-logout"><i class="fas fa-power-off me-2"></i> Logout</a>
+    </div>
+</div>
+
+<div class="login-wrapper">
+    <div class="login-container">
+        <div class="login-left">
+            <div class="mb-3">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold" style="font-size: 12px;">
+                    <i class="fas fa-shield-alt me-1"></i> SECURE ACCESS
+                </span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Enter your credentials to manage your smart fares.</p>
+
+            <form method="post">
+                <div class="input-box">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" class="form-input" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-box">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" class="form-input" placeholder="Password" required>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rem">
+                        <label class="form-check-label small text-muted fw-semibold" for="rem">Remember me</label>
+                    </div>
+                    <a href="/forgot_password" class="small fw-bold text-primary text-decoration-none">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-signin">SIGN IN TO ACCOUNT</button>
+
+                <div class="text-center mt-5">
+                    <span class="text-muted small">Don't have an account?</span>
+                    <a href="/register" class="text-primary fw-bold text-decoration-none ms-2 small">Sign Up Now</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="login-right">
+            <h1>Dynamic Pricing.<br>Smarter Travel.</h1>
+            <p class="lead opacity-90 mb-0">Join thousands of commuters using AI to get the best ticket rates.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

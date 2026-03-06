@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Available Services{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <div class="page-card">
+        <h3 class="mb-4 text-center">Available Options</h3>
+
+        {% for bus, fare in data %}
+        <div class="border rounded p-3 mb-3 d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ bus.name }}</strong><br>
+                <small class="text-muted">Seats: {{ bus.available_seats }}</small>
+            </div>
+            <div>
+                <span class="fw-bold me-3">₹{{ fare }}</span>
+                <a href="/seats/{{ bus.id }}/{{ fare }}" class="btn btn-red btn-sm">
+                    Select Seat
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if no_data %}
+<div class="alert alert-warning text-center mt-4">
+    🚫 No {{ mode|title }} available from 
+    <b>{{ source }}</b> to <b>{{ destination }}</b>
+</div>
+{% endif %}
+
+
+    </div>
+
+</div>
+{% endblock %}

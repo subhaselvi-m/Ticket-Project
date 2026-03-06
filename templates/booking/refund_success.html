@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Refund Processed</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Refund Processed Successfully</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-success">
+                            <strong>Success!</strong> Your ticket has been cancelled and refund has been processed.
+                        </div>
+
+                        <h5>Cancellation Details</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Booking ID:</strong> {{ booking.id }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Mode:</strong> {{ booking.mode | upper }}
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Vehicle:</strong> {{ booking.vehicle_id }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Cancellation Time:</strong> {{ booking.booking_time.strftime('%d-%m-%Y %H:%M') }}
+                            </div>
+                        </div>
+
+                        <h6>Cancelled Passengers:</h6>
+                        <ul class="list-group mb-3">
+                            {% for passenger in related_bookings %}
+                            <li class="list-group-item">
+                                {{ passenger.passenger_name }} - Seat: {{ passenger.seat }} - Fare: ₹{{ passenger.fare }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Total Refund Amount:</strong> ₹{{ total_refund }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Refund Status:</strong> <span class="badge bg-success">Processed</span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> The refund amount will be credited to your original payment method within 5-7 business days.
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('tickets.booking_history') }}" class="btn btn-primary">Back to Bookings</a>
+                            <a href="/mode" class="btn btn-secondary">Book New Trip</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

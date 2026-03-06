@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block title %}Train Search{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+<style>
+    .rail-hero {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* High-quality Cinematic Train Background */
+        background: linear-gradient(rgba(33, 1, 86, 0.4), rgba(33, 1, 86, 0.2)), 
+                    url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&q=80&w=2000');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .rail-glass-card {
+        width: 100%;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Top Accent Line */
+    .rail-glass-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 6px;
+        background: linear-gradient(to right, #210156, #4a00e0);
+    }
+
+    .header-section {
+        margin-bottom: 35px;
+    }
+
+    .header-section h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        color: #210156;
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.5px;
+    }
+
+    .label-premium {
+        font-size: 11px;
+        font-weight: 800;
+        color: #64748b;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .input-container-premium {
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 12px 18px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .input-container-premium:focus-within {
+        border-color: #210156;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(33, 1, 86, 0.1);
+    }
+
+    .input-container-premium i {
+        color: #210156;
+        font-size: 1.2rem;
+    }
+
+    .input-container-premium select, 
+    .input-container-premium input {
+        border: none;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .btn-rail-search {
+        background: #210156;
+        color: #fff;
+        border: none;
+        width: 100%;
+        padding: 18px;
+        border-radius: 100px;
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        transition: 0.4s;
+        box-shadow: 0 10px 20px rgba(33, 1, 86, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .btn-rail-search:hover {
+        background: #31027e;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(33, 1, 86, 0.3);
+    }
+
+    .swap-icon {
+        position: absolute;
+        right: 40px;
+        top: 225px; /* Adjust based on form height */
+        background: #210156;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 5;
+        border: 3px solid white;
+    }
+</style>
+
+<div class="rail-hero">
+    <div class="rail-glass-card">
+        <div class="header-section text-center">
+            <div class="mb-2">
+                <i class="bi bi-train-front-fill fs-1" style="color: #210156;"></i>
+            </div>
+            <h2>Rail Ticket Booking</h2>
+            <p class="text-muted small fw-600">Secure • Reliable • Fast Orchestration</p>
+        </div>
+
+        <form method="POST">
+            <label class="label-premium">FROM STATION</label>
+            <div class="input-container-premium">
+                <i class="bi bi-geo-alt-fill text-danger"></i>
+                <select name="source" required>
+                    <option value="" disabled selected>Select Origin Station</option>
+                    <option value="Tirunelveli Jn">Tirunelveli Jn (TEN)</option>
+                    <option value="Chennai Central">Chennai Central (MAS)</option>
+                    <option value="Madurai Jn">Madurai Jn (MDU)</option>
+                    <option value="Bangalore City">Bangalore City (SBC)</option>
+                    <option value="Coimbatore Jn">Coimbatore Jn (CBE)</option>
+                </select>
+            </div>
+
+            <label class="label-premium">TO STATION</label>
+            <div class="input-container-premium">
+                <i class="bi bi-geo-fill text-success"></i>
+                <select name="destination" required>
+                    <option value="" disabled selected>Select Destination Station</option>
+                    <option value="Tirunelveli Jn">Tirunelveli Jn (TEN)</option>
+                    <option value="Chennai Central">Chennai Central (MAS)</option>
+                    <option value="Madurai Jn">Madurai Jn (MDU)</option>
+                    <option value="Bangalore City">Bangalore City (SBC)</option>
+                    <option value="Coimbatore Jn">Coimbatore Jn (CBE)</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <label class="label-premium">QUOTA TYPE</label>
+                    <div class="input-container-premium">
+                        <i class="bi bi-person-badge"></i>
+                        <select name="quota">
+                            <option value="GENERAL">GENERAL</option>
+                            <option value="TATKAL">TATKAL</option>
+                            <option value="LADIES">LADIES</option>
+                            <option value="PREMIUM TATKAL">PREMIUM TATKAL</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <label class="label-premium">TRAVEL DATE</label>
+                    <div class="input-container-premium">
+                        <i class="bi bi-calendar-date"></i>
+                        <input type="date" name="travel_date" min="{{ today }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-rail-search">
+                FIND TRAINS <i class="bi bi-arrow-right"></i>
+            </button>
+        </form>
+
+        <div class="mt-4 text-center">
+            <span class="text-muted" style="font-size: 10px; letter-spacing: 1px;">
+                <i class="bi bi-shield-lock-fill me-1"></i> ENCRYPTED TRANSACTION PROTOCOL
+            </span>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

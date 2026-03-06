@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}User Register | SmartFare{% endblock %}
+
+{% block content %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --navy-dark: #0f172a;
+        --accent-blue: #3b82f6;
+    }
+
+    /* 1. BACKGROUND SETUP */
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                    url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat fixed !important;
+        min-height: 100vh;
+    }
+
+    /* 2. TOP HEADER (Right Corner Buttons) */
+    .top-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+    }
+
+    .brand-logo {
+        color: white;
+        font-size: 26px;
+        font-weight: 800;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand-logo i {
+        background: var(--accent-blue);
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .header-right {
+        display: flex;
+        gap: 15px;
+    }
+
+    .nav-btn {
+        padding: 10px 22px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-back { background: rgba(255, 255, 255, 0.1); color: white; }
+    .btn-logout { background: #ef4444; color: white; border: none; }
+    .nav-btn:hover { transform: translateY(-3px); opacity: 0.9; color: white; }
+
+    /* 3. REGISTER CARD */
+    .register-wrapper {
+        padding: 100px 20px 50px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .register-container {
+        width: 100%;
+        max-width: 1150px;
+        background: white;
+        border-radius: 40px;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    /* LEFT SIDE VISUAL */
+    .register-left {
+        flex: 0.8;
+        background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.8)),
+                    url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+    }
+
+    .register-left h2 { font-weight: 800; font-size: 2.8rem; margin-bottom: 20px; }
+
+    .feature-box {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        padding: 15px 20px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        border: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* RIGHT SIDE FORM */
+    .register-right {
+        flex: 1.2;
+        padding: 60px 80px;
+        background: white;
+    }
+
+    .form-title { font-weight: 800; color: var(--navy-dark); font-size: 2rem; margin-bottom: 30px; }
+
+    .reg-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .full-width { grid-column: span 2; }
+
+    .input-box { position: relative; }
+    .input-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+    
+    .form-label { font-weight: 700; font-size: 13px; color: #64748b; margin-bottom: 8px; display: block; }
+
+    .form-input, .form-select {
+        width: 100%;
+        padding: 14px 15px 14px 50px;
+        border-radius: 15px;
+        border: 2px solid #f1f5f9;
+        background: #f8fafc;
+        transition: 0.3s;
+        outline: none;
+    }
+
+    .form-input:focus, .form-select:focus { border-color: var(--accent-blue); background: white; }
+
+    .btn-submit {
+        background: var(--navy-dark);
+        color: white;
+        padding: 16px;
+        border-radius: 18px;
+        font-weight: 700;
+        border: none;
+        width: 100%;
+        margin-top: 20px;
+        transition: 0.4s;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover { background: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(59,130,246,0.2); }
+
+    @media (max-width: 992px) {
+        .register-left { display: none; }
+        .reg-grid { grid-template-columns: 1fr; }
+        .full-width { grid-column: span 1; }
+        .register-right { padding: 40px; }
+    }
+</style>
+
+<div class="top-header">
+    <a href="/" class="brand-logo">
+        <i class="fas fa-bus-simple"></i> SmartFare
+    </a>
+    <div class="header-right">
+        <a href="javascript:history.back()" class="nav-btn btn-back">
+            <i class="fas fa-arrow-left me-2"></i> Back
+        </a>
+        <a href="/logout" class="nav-btn btn-logout">
+            <i class="fas fa-power-off me-2"></i> Logout
+        </a>
+    </div>
+</div>
+
+<div class="register-wrapper">
+    <div class="register-container">
+        
+        <div class="register-left">
+            <h2>Start Your Smart Journey.</h2>
+            <p class="opacity-75 mb-5">Create an account to access AI-powered dynamic fare optimization.</p>
+            
+            <div class="feature-box">
+                <i class="fas fa-bolt text-warning"></i>
+                <span>Fast & Secure Booking</span>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-chart-line text-info"></i>
+                <span>Real-time Fare Analysis</span>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-shield-check text-success"></i>
+                <span>Data Privacy Guaranteed</span>
+            </div>
+        </div>
+
+        <div class="register-right">
+            <h3 class="form-title">Create Account</h3>
+            
+            <form method="post">
+                <div class="reg-grid">
+                    <div class="full-width">
+                        <label class="form-label">Full Name</label>
+                        <div class="input-box">
+                            <i class="fas fa-user"></i>
+                            <input type="text" name="name" class="form-input" placeholder="Your Full Name" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Email Address</label>
+                        <div class="input-box">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" class="form-input" placeholder="mail@example.com" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Phone Number</label>
+                        <div class="input-box">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" name="phone" class="form-input" placeholder="10-digit number" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Date of Birth</label>
+                        <div class="input-box">
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" name="dob" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Gender</label>
+                        <div class="input-box">
+                            <i class="fas fa-venus-mars"></i>
+                            <select name="gender" class="form-select" required>
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="full-width">
+                        <label class="form-label">Password</label>
+                        <div class="input-box">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" class="form-input" placeholder="Minimum 8 characters" required>
+                        </div>
+                    </div>
+
+                    <div class="full-width">
+                        <label class="form-label">Security Question</label>
+                        <div class="input-box">
+                            <i class="fas fa-question-circle"></i>
+                            <select name="security_question" class="form-select" required>
+                                <option value="">Select a question for recovery</option>
+                                <option>What is your mother's maiden name?</option>
+                                <option>What was the name of your first pet?</option>
+                                <option>What is your favorite movie?</option>
+                                <option>What city were you born in?</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="full-width">
+                        <label class="form-label">Security Answer</label>
+                        <div class="input-box">
+                            <i class="fas fa-key"></i>
+                            <input type="text" name="security_answer" class="form-input" placeholder="Your secret answer" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">CREATE MY ACCOUNT</button>
+
+                <div class="text-center mt-4">
+                    <p class="small text-muted">Already have an account? 
+                        <a href="/login" class="text-primary fw-bold text-decoration-none ms-1">Login Here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

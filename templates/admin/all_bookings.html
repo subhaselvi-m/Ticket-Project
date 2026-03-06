@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #64748b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #d84e55;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --white: #ffffff;
+        --sidebar-width: 260px;
+    }
+
+    body { 
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        font-family: 'Inter', sans-serif;
+        color: var(--white);
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 1000;
+        padding: 20px 0;
+    }
+
+    .sidebar-brand {
+        padding: 0 20px 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 20px;
+    }
+
+    .sidebar-brand h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        margin: 0;
+        background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-brand span {
+        color: var(--danger);
+        -webkit-text-fill-color: var(--danger);
+    }
+
+    .nav-item {
+        padding: 12px 20px;
+        margin: 4px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 500;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+    .nav-item:hover, .nav-item.active {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(99, 102, 241, 0.1) 100%);
+        color: var(--white);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .nav-item i { width: 20px; text-align: center; }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        padding: 30px;
+        min-height: 100vh;
+    }
+
+    .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .header-title h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0 0 5px 0;
+    }
+
+    .header-title p {
+        color: rgba(255, 255, 255, 0.5);
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .table-card {
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 25px;
+    }
+
+    .table-title {
+        font-size: 18px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .table-title i {
+        color: var(--danger);
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .modern-table thead th {
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px;
+        border: none;
+        font-weight: 600;
+    }
+
+    .modern-table tbody td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 14px;
+    }
+
+    .modern-table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .booking-id {
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .mode-badge {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .mode-bus { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    .mode-train { background: rgba(216, 78, 85, 0.2); color: #d84e55; }
+    .mode-flight { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+
+    .fare-amount {
+        font-weight: 700;
+        color: var(--success);
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-confirmed { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+    .status-cancelled { background: rgba(216, 78, 85, 0.2); color: #d84e55; }
+
+    .back-btn {
+        padding: 12px 24px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .back-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar { display: none; }
+        .main-content { margin-left: 0; padding: 20px; }
+    }
+</style>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <h2><i class="fa-solid fa-gauge-high"></i> SmartFare <span>Pro</span></h2>
+    </div>
+    <nav>
+        <a href="{{ url_for('admin.admin_dashboard') }}" class="nav-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="{{ url_for('admin.manage_buses') }}" class="nav-item">
+            <i class="fa-solid fa-bus"></i> Manage Buses
+        </a>
+        <a href="{{ url_for('admin.manage_trains') }}" class="nav-item">
+            <i class="fa-solid fa-train"></i> Manage Trains
+        </a>
+        <a href="{{ url_for('admin.manage_flights') }}" class="nav-item">
+            <i class="fa-solid fa-plane"></i> Manage Flights
+        </a>
+        <a href="{{ url_for('admin.admin_charts') }}" class="nav-item">
+            <i class="fa-solid fa-chart-pie"></i> Reports & Analytics
+        </a>
+        <a href="{{ url_for('admin.price_simulation') }}" class="nav-item">
+            <i class="fa-solid fa-robot"></i> Price Simulator
+        </a>
+        <a href="{{ url_for('admin.admin_logout') }}" class="nav-item" style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <header class="top-header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-list me-3"></i>All Bookings</h1>
+            <p>Complete list of all bookings in the system.</p>
+        </div>
+        <a href="{{ url_for('admin.admin_dashboard') }}" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </header>
+
+    <div class="table-card">
+        <div class="table-title">
+            <i class="fa-solid fa-ticket"></i> All Bookings ({{ bookings|length }})
+        </div>
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Mode</th>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Fare</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td class="booking-id">#{{ booking.id }}</td>
+                        <td>
+                            <span class="mode-badge mode-{{ booking.mode }}">
+                                <i class="fa-solid fa-{{ 'bus' if booking.mode == 'bus' else ('train' if booking.mode == 'train' else 'plane') }}"></i>
+                                {{ booking.mode|upper }}
+                            </span>
+                        </td>
+                        <td>{{ booking.source|default('N/A') }}</td>
+                        <td>{{ booking.destination|default('N/A') }}</td>
+                        <td class="fare-amount">₹{{ booking.total_fare or booking.fare or 0 }}</td>
+                        <td>
+                            <span class="status-badge status-{{ booking.status|default('confirmed') }}">
+                                {{ booking.status|default('Confirmed')|capitalize }}
+                            </span>
+                        </td>
+                        <td>{{ booking.booking_time.strftime('%d-%m-%Y %H:%M') if booking.booking_time else 'N/A' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: rgba(255,255,255,0.5); padding: 40px;">
+                            <i class="fa-solid fa-inbox" style="font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                            No bookings found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

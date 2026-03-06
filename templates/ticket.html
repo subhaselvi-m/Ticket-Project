@@ -1,0 +1,16 @@
+@app.route("/download-ticket")
+def download_ticket():
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Arial", size=12)
+
+    pdf.cell(200, 10, "Dynamic Ticket Fare Optimizer", ln=True, align="C")
+    pdf.ln(10)
+    pdf.cell(200, 10, "Ticket Confirmed", ln=True)
+    pdf.cell(200, 10, f"User ID: {session['user_id']}", ln=True)
+    pdf.cell(200, 10, "Status: On the way", ln=True)
+
+    file_path = "ticket.pdf"
+    pdf.output(file_path)
+
+    return send_file(file_path, as_attachment=True)

@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block title %}Documentation - Dynamic Ticket Fare Optimizer{% endblock %}
+
+{% block content %}
+<style>
+    .doc-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .doc-header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .doc-section {
+        margin-bottom: 40px;
+        padding: 30px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        border-left: 5px solid #0d6efd;
+    }
+    .doc-section h3 {
+        color: #0d6efd;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    .feature-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border-left: 4px solid #28a745;
+    }
+    .step-card {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    .step-card:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .step-number {
+        background: #0d6efd;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 15px;
+    }
+    .code-block {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 15px;
+        font-family: 'Courier New', monospace;
+        margin: 10px 0;
+    }
+    .alert-custom {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border: 1px solid #ffc107;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    .faq-item {
+        border-bottom: 1px solid #dee2e6;
+        padding: 20px 0;
+    }
+    .faq-item:last-child {
+        border-bottom: none;
+    }
+    .faq-question {
+        font-weight: 600;
+        color: #0d6efd;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="doc-container">
+    <div class="doc-header">
+        <h1><i class="bi bi-book me-3"></i>Documentation</h1>
+        <p class="lead mb-0">Complete guide to using the Dynamic Ticket Fare Optimizer</p>
+    </div>
+
+    <div class="doc-section">
+        <h3><i class="bi bi-info-circle me-2"></i>Introduction</h3>
+        <p>The Dynamic Ticket Fare Optimizer is an intelligent web application designed to help users book transportation tickets (Bus, Train, and Flight) at the best possible prices. Our AI-powered system analyzes real-time demand, user behavior, and market trends to provide dynamic pricing and personalized discounts.</p>
+
+        <div class="feature-card">
+            <h5><i class="bi bi-star me-2"></i>Key Features:</h5>
+            <ul>
+                <li><strong>Dynamic Pricing:</strong> Fares adjust based on demand, time, and availability</li>
+                <li><strong>Multi-Modal Transport:</strong> Book buses, trains, and flights from one platform</li>
+                <li><strong>Real-Time Tracking:</strong> Track your journey with live location updates</li>
+                <li><strong>Personalized Discounts:</strong> Get discounts based on your booking history</li>
+                <li><strong>Secure Payments:</strong> Multiple payment options with UPI integration</li>
+                <li><strong>Booking Management:</strong> View history, cancel tickets, and get refunds</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h3><i class="bi bi-list-check me-2"></i>How to Book a Ticket</h3>
+        <p>Follow these simple steps to book your transportation ticket:</p>
+
+        <div class="step-card">
+            <span class="step-number">1</span>
+            <strong>Login or Register</strong>
+            <p>Access the application through the welcome page. Choose between User Login or Admin Login. New users can register for an account.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">2</span>
+            <strong>Select Transport Mode</strong>
+            <p>Choose from Bus, Train, or Flight options based on your travel preferences.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">3</span>
+            <strong>Enter Trip Details</strong>
+            <p>Select your source city, destination city, and travel date. The system will show available options.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">4</span>
+            <strong>Choose Your Vehicle/Service</strong>
+            <p>Browse available vehicles, check fares, and select the one that best fits your needs.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">5</span>
+            <strong>Select Seats</strong>
+            <p>Choose your preferred seats from the interactive seat map. Different colors indicate availability and gender preferences.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">6</span>
+            <strong>Enter Passenger Details</strong>
+            <p>Provide passenger information including name, age, gender, and contact details.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">7</span>
+            <strong>Review and Pay</strong>
+            <p>Review your booking details, apply any available discounts, and complete payment via UPI.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">8</span>
+            <strong>Confirmation & Tracking</strong>
+            <p>Receive booking confirmation and track your journey in real-time.</p>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h3><i class="bi bi-gear me-2"></i>Understanding Dynamic Pricing</h3>
+        <p>Our dynamic pricing system adjusts fares based on several factors:</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Factors Affecting Price:</h5>
+                <ul>
+                    <li><strong>Demand:</strong> Higher demand increases prices</li>
+                    <li><strong>Time to Departure:</strong> Last-minute bookings cost more</li>
+                    <li><strong>Day of Week:</strong> Weekend travel is premium</li>
+                    <li><strong>Season/Festivals:</strong> Peak season pricing</li>
+                    <li><strong>Seat Availability:</strong> Fewer seats = higher prices</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Your Benefits:</h5>
+                <ul>
+                    <li><strong>Early Booking Discount:</strong> Book early for best rates</li>
+                    <li><strong>Loyalty Rewards:</strong> Frequent users get personalized discounts</li>
+                    <li><strong>Smart Alerts:</strong> Get notified of price drops</li>
+                    <li><strong>Price Comparison:</strong> Compare fares across modes</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert-custom">
+            <h6><i class="bi bi-lightbulb me-2"></i>Pro Tip:</h6>
+            <p>Monitor fares regularly. Prices can drop significantly as departure time approaches if demand is low. Set up alerts for your preferred routes!</p>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h3><i class="bi bi-shield-check me-2"></i>Security & Privacy</h3>
+        <p>We prioritize your security and privacy:</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Data Protection:</h5>
+                <ul>
+                    <li>Encrypted payment processing</li>
+                    <li>Secure user authentication</li>
+                    <li>GDPR compliant data handling</li>
+                    <li>Regular security audits</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Payment Security:</h5>
+                <ul>
+                    <li>UPI integration with major banks</li>
+                    <li>SSL encrypted transactions</li>
+                    <li>No card details stored</li>
+                    <li>Instant payment confirmation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h3><i class="bi bi-question-circle me-2"></i>Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+            <div class="faq-question">How do I cancel my booking?</div>
+            <p>Go to your Booking History, find the active booking, and click "Cancel Ticket". Cancellations are allowed up to 2 hours before departure.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What is the refund policy?</div>
+            <p>Full refund for cancellations made 24+ hours before departure. 50% refund for cancellations 2-24 hours before. No refund within 2 hours.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How does the dynamic pricing work?</div>
+            <p>Fares adjust automatically based on demand, time, and availability. Lower demand = lower prices. Higher demand = higher prices.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Can I track my journey?</div>
+            <p>Yes! After booking confirmation, use the "Track Location" feature to monitor your vehicle's real-time position.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What payment methods are accepted?</div>
+            <p>We accept UPI payments through Paytm, GPay, PhonePe, and other UPI apps. QR code scanning for quick payments.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How do I get discounts?</div>
+            <p>Discounts are automatically applied based on your booking history and loyalty. Frequent travelers get higher discounts.</p>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h3><i class="bi bi-headset me-2"></i>Support & Contact</h3>
+        <p>Need help? We're here for you!</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Customer Support:</h5>
+                <p><i class="bi bi-envelope me-2"></i>support@ticketoptimizer.com</p>
+                <p><i class="bi bi-telephone me-2"></i>+91-1800-XXX-XXXX</p>
+                <p><i class="bi bi-clock me-2"></i>24/7 Support Available</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Technical Issues:</h5>
+                <p><i class="bi bi-bug me-2"></i>Report bugs via the app</p>
+                <p><i class="bi bi-chat-dots me-2"></i>Live chat support</p>
+                <p><i class="bi bi-file-earmark-text me-2"></i>System status page</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted">© 2024 Dynamic Ticket Fare Optimizer. All rights reserved.</p>
+        <a href="/mode" class="btn btn-primary btn-lg">
+            <i class="bi bi-arrow-left me-2"></i>Back to Booking
+        </a>
+    </div>
+</div>
+{% endblock %}

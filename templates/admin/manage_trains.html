@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --redbus-red: #d84e55;
+        --redbus-dark: #1e1e2d;
+        --bg-light: #f0f2f5;
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Montserrat', sans-serif;
+        color: var(--redbus-dark);
+        margin: 0;
+    }
+
+    .admin-wrapper { padding: 20px 40px; width: 100%; max-width: 100%; }
+
+    .dashboard-header {
+        display: flex; justify-content: space-between; align-items: center;
+        background: white; padding: 20px 40px; margin-bottom: 30px;
+        border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .content-card { background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 30px; }
+
+    .card-title-bar { padding: 20px 25px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
+
+    .rb-table thead th { background-color: #f8f9fa; color: #6a6a8e; font-size: 11px; text-transform: uppercase; padding: 15px; border: none; }
+    .rb-table tbody td { padding: 15px; border-bottom: 1px solid #f8f9fa; font-size: 14px; }
+
+    .btn-action { background: var(--redbus-red); color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; }
+    .btn-secondary { background: #6c757d; color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; }
+    .btn-danger { background: #dc3545; color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; }
+</style>
+
+<div class="admin-wrapper">
+    <div class="dashboard-header">
+        <div>
+            <h2 class="fw-bold mb-0">Manage Trains</h2>
+            <div class="mt-1" style="font-size: 12px; color: #6a6a8e;">Total Trains: {{ vehicles|length }}</div>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="{{ url_for('admin.add_vehicle', vehicle_type='train') }}" class="btn btn-action"><i class="fa-solid fa-plus me-2"></i>Add New Train</a>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-title-bar">
+            <h5 class="fw-bold mb-0">Train Inventory</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table rb-table mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Route</th>
+                        <th>Departure</th>
+                        <th>Arrival</th>
+                        <th>Base Fare</th>
+                        <th>Payable Amount</th>
+                        <th>Seats</th>
+                        <th>Service</th>
+                        <th>Quota</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vehicle in vehicles %}
+                    <tr>
+                        <td class="text-muted">#{{ vehicle.id }}</td>
+                        <td class="fw-bold">{{ vehicle.name }}</td>
+                        <td>{{ vehicle.source }} → {{ vehicle.destination }}</td>
+                        <td>{{ vehicle.departure_time }}</td>
+                        <td>{{ vehicle.arrival_time }}</td>
+                        <td class="fw-bold">₹{{ vehicle.base_fare }}</td>
+                        <td class="fw-bold">₹{{ vehicle.payable_amount }}</td>
+                        <td>{{ vehicle.seats_available }}/{{ vehicle.seats_total }}</td>
+                        <td>{{ vehicle.service }}</td>
+                        <td>{{ vehicle.quota }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.edit_vehicle', vehicle_type='train', vehicle_id=vehicle.id) }}" class="btn btn-secondary btn-sm me-2"><i class="fa-solid fa-edit"></i> Edit</a>
+                            <form method="POST" action="{{ url_for('admin.delete_vehicle', vehicle_type='train', vehicle_id=vehicle.id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this train?')">
+                                <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

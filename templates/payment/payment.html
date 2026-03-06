@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment | SmartFare Blue</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a; /* Deep Navy Blue */
+            --accent-blue: #3b82f6;  /* Bright Blue */
+            --light-blue: #eff6ff;
+            --success-green: #10b981;
+        }
+
+        body { 
+            background-color: #f1f5f9; 
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        .navbar-custom {
+            background: var(--primary-blue);
+            padding: 18px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Wide Container for Professional Look */
+        .payment-container {
+            max-width: 1000px; 
+            margin: 60px auto;
+        }
+
+        .payment-card {
+            border: none;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.15);
+        }
+
+        /* Summary Side with Blue Gradient */
+        .summary-side {
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+            padding: 50px;
+            color: white;
+        }
+
+        .payment-side {
+            padding: 50px;
+            background: #ffffff;
+        }
+
+        .qr-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 2px solid var(--light-blue);
+            margin-bottom: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+
+        .fare-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fare-amount {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-confirm-blue {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-confirm-blue:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+
+        .btn-outline-blue {
+            border: 2px solid #e2e8f0;
+            color: #64748b;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-blue:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: var(--light-blue);
+        }
+        
+        .upi-id-box {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px dashed var(--accent-blue);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark navbar-custom py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span class="navbar-brand fw-bold fs-4">
+            <i class="fas fa-shield-check me-2"></i>SmartFare Payment
+        </span>
+        <span class="text-white-50 small"><i class="fas fa-lock me-1"></i> Secure Checkout</span>
+    </div>
+</nav>
+
+<div class="container payment-container">
+    <div class="card payment-card">
+        <div class="row g-0">
+            <div class="col-md-5 summary-side d-flex flex-column justify-content-center">
+                <h4 class="fw-bold mb-4"><i class="fas fa-receipt me-2"></i>Order Summary</h4>
+                
+                <div class="mb-3 d-flex justify-content-between opacity-75">
+                    <span>Base Ticket Fare</span>
+                    <span>₹ {{ base_fare }}</span>
+                </div>
+                <div class="mb-3 d-flex justify-content-between text-info">
+                    <span>Dynamic Surge/Adjust</span>
+                    <span>+ ₹ {{ (fare|float - base_fare)|round(2) if fare else '0.00' }}</span>
+                </div>
+
+                {% if discount_amt > 0 %}
+                <div class="discount-alert d-flex justify-content-between align-items-center p-3 my-3"
+                     style="background: rgba(16, 185, 129, 0.1); border: 1px dashed #10b981; border-radius: 12px;">
+                    <div>
+                        <span class="text-success fw-bold d-block">
+                            <i class="fas fa-gift me-2"></i>Regular User Discount
+                        </span>
+                        <small class="text-white opacity-75">Applied based on your {{ loyalty_score }} bookings</small>
+                    </div>
+                    <span class="text-success fw-bold fs-5">- ₹{{ discount_amt }}</span>
+                </div>
+                {% endif %}
+
+                <hr class="my-4 border-white opacity-25">
+
+                <div class="fare-box text-center">
+                    <span class="small text-uppercase tracking-wider opacity-75">Total Payable</span>
+                    <div class="fare-amount">₹ {{ final_amt }}</div>
+                </div>
+
+                <div class="mt-5">
+                    <a href="/review_journey" class="btn btn-warning btn-lg w-100 fw-bold" style="border-radius: 15px;">
+                        <i class="fas fa-sync-alt me-2"></i>Review Journey Details
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-7 payment-side text-center">
+                <h5 class="fw-bold mb-1 text-dark">UPI Payment Gateway</h5>
+                <p class="text-muted small mb-4">Scan the QR code with any UPI enabled app</p>
+
+                <div class="qr-wrapper">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=your-upi-id@okicici&pn=SmartFare&am={{ final_amt }}&cu=INR" alt="Payment QR">
+                </div>
+
+                <div class="px-lg-5">
+                    <div class="input-group mb-4">
+                        <span class="input-group-text bg-white border-0 text-muted small">Merchant UPI:</span>
+                        <input type="text" class="form-control text-center upi-id-box py-2" value="smartfare@axisbank" readonly>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('booking.payment', fare=fare) }}">
+                        <button type="submit" class="btn btn-confirm-blue btn-lg w-100 mb-4 shadow-sm">
+                            I Have Paid - Confirm My Seat
+                        </button>
+                    </form>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button onclick="window.location.reload()" class="btn btn-outline-blue w-100 py-2">
+                                <i class="fas fa-redo-alt me-1"></i> Refresh
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button onclick="window.history.back()" class="btn btn-outline-blue w-100 py-2">
+                                <i class="fas fa-times me-1"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-top d-flex justify-content-center gap-4 text-muted small">
+                    <span><i class="fab fa-google-pay fa-2x"></i></span>
+                    <span><i class="fab fa-apple-pay fa-2x"></i></span>
+                    <span><i class="fas fa-university fa-lg mt-2"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFare | Enterprise Access</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Colors kurakkappattullathu (Soft Tones) */
+            --soft-blue: #7dd3fc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.75); /* Darker & more professional */
+            --border-light: rgba(243, 222, 222, 0.08);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #020617;
+            /* Background Image with a subtle dark overlay */
+            background: linear-gradient(rgba(41, 51, 94, 0.7), rgba(2, 6, 23, 0.7)),
+                        url("/static/images/s.jpg") center/cover no-repeat;
+        }
+
+        /* Horizontal Main Container */
+        .main-horizontal-container {
+            width: 90%;
+            max-width: 1250px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Equal 50-50 split for balance */
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-light);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        /* LEFT SIDE: BRANDING */
+        .branding-side {
+            padding: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.02); /* Very subtle highlight */
+        }
+
+        .brand-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--soft-blue);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .branding-side h1 {
+            color: #f8fafc;
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        /* Color korakkappatta gradient */
+        .branding-side h1 span {
+            color: var(--soft-blue);
+        }
+
+        .branding-side p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 380px;
+        }
+
+        /* RIGHT SIDE: PORTALS */
+        .portals-side {
+            padding: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid var(--border-light);
+        }
+
+        .portal-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 18px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .portal-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(125, 211, 252, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            background: rgba(97, 108, 114, 0.05);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--soft-blue);
+            transition: 0.3s;
+        }
+
+        .portal-item:hover .icon-box {
+            background: var(--soft-blue);
+            color: #020617;
+        }
+
+        .portal-info h3 {
+            color: #f1f5f9;
+            font-weight: 600;
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .portal-info p {
+            color: #64748b;
+            margin: 4px 0 0;
+            font-size: 0.85rem;
+        }
+
+        .arrow-link {
+            margin-left: auto;
+            color: #334155;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .portal-item:hover .arrow-link {
+            color: var(--soft-blue);
+            transform: translateX(5px);
+        }
+
+        .portal-footer {
+            margin-top: 25px;
+            color: #909fb4;
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .main-horizontal-container { grid-template-columns: 1fr; width: 95%; }
+            .branding-side, .portals-side { padding: 40px; border-left: none; text-align: center; }
+            .branding-side p { margin: 0 auto; }
+            .brand-label { justify-content: center; }
+            .branding-side h1 { font-size: 2.5rem; }
+        }
+
+        /* Mobile devices (max-width: 480px) - covers iPhone 12 (390px) */
+        @media (max-width: 480px) {
+            .main-horizontal-container {
+                width: 100%;
+                margin: 0;
+                grid-template-columns: 1fr;
+            }
+            .branding-side, .portals-side {
+                padding: 20px;
+                text-align: center;
+            }
+            .branding-side h1 {
+                font-size: 1.8rem;
+                line-height: 1.2;
+            }
+            .branding-side p {
+                font-size: 0.9rem;
+            }
+            .portals-side h5 {
+                font-size: 1.1rem;
+            }
+            .portal-item {
+                padding: 15px;
+                margin-bottom: 12px;
+            }
+            .icon-box {
+                width: 45px;
+                height: 45px;
+            }
+            .portal-info h3 {
+                font-size: 1rem;
+            }
+            .portal-info p {
+                font-size: 0.8rem;
+            }
+            .portal-footer {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-horizontal-container">
+        
+        <div class="branding-side">
+            <div class="brand-label">
+                <i class="fas fa-shield-check"></i> ENTERPRISE GATEWAY
+            </div>
+            <h1>Dynamic Ticket Fare Optimizer<br><span>Using Real Time Simulator</span></h1>
+            <p>Advanced AI system for real-time ticket fare optimization and passenger logistics management.</p>
+            
+            <div class="mt-4">
+                <small class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">
+                    <!-- <i class="fas fa-circle text-success me-1" style="font-size: 0.5rem;"></i> System v2.4 Online -->
+                </small>
+            </div>
+        </div>
+
+        <div class="portals-side">
+            <h5 class="text-white mb-4 fw-600">Select Portal</h5>
+            
+            <a href="/login" class="portal-item">
+                <div class="icon-box">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="portal-info">
+                    <h3>User/Passenger Login</h3>
+                    <p>Booking and savings overview.</p>
+                </div>
+                <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="/admin/login" class="portal-item">
+                <div class="icon-box">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="portal-info">
+                    <h3>Admin Login</h3>
+                    <p>System and fleet control.</p>
+                </div>
+                <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <div class="portal-footer">
+                &copy; 2026 SmartFare Global &bull; Secure SSL Encryption
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

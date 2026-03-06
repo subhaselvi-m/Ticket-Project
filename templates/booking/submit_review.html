@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-blue: #1e3a8a;
+        --accent-blue: #3b82f6;
+        --star-gold: #fbceb1; /* Initial star color */
+        --star-active: #f59e0b; /* Golden yellow */
+    }
+
+    body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+
+    .review-header {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, #2563eb 100%);
+        padding: 60px 0;
+        color: white;
+        border-bottom-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+        margin-bottom: -50px;
+    }
+
+    .main-wrapper { max-width: 900px; margin: 0 auto 50px; }
+
+    .glass-card {
+        background: white;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    /* Booking Summary Ribbon */
+    .booking-ribbon {
+        background: #f1f5f9;
+        border-radius: 15px;
+        padding: 20px;
+        border-left: 5px solid var(--accent-blue);
+    }
+
+    /* Interactive Star Rating */
+    .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 0;
+    }
+
+    .star-rating input { display: none; }
+
+    .star-rating label {
+        font-size: 2.5rem;
+        color: #e2e8f0;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+        color: var(--star-active);
+        transform: scale(1.1);
+    }
+
+    .form-control-custom {
+        border-radius: 15px;
+        padding: 15px;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    .btn-submit-review {
+        background: var(--accent-blue);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 15px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+    }
+
+    .btn-submit-review:hover {
+        background: var(--primary-blue);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+    }
+</style>
+
+<div class="review-header text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Share Your Experience</h1>
+        <p class="opacity-75">Your feedback helps us improve the Dynamic Fare Optimizer for everyone.</p>
+    </div>
+</div>
+
+<div class="container main-wrapper">
+    <div class="glass-card p-4 p-md-5">
+        
+        <div class="booking-ribbon mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <h5 class="fw-bold text-dark mb-1">Booking #{{ booking.id }}</h5>
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-{{ 'bus' if booking.mode == 'bus' else 'train' }} me-1"></i> {{ vehicle.name }} 
+                        | <i class="fas fa-chair ms-2 me-1"></i> Seat: {{ booking.seat }}
+                    </p>
+                </div>
+                <div class="col-md-5 text-md-end">
+                    <span class="text-muted small">Passenger:</span>
+                    <div class="fw-bold">{{ booking.passenger_name }}</div>
+                </div>
+            </div>
+        </div>
+
+        <form action="{{ url_for('booking.submit_review', booking_id=booking.id) }}" method="POST">
+            
+            <div class="text-center mb-4">
+                <h5 class="fw-bold">How would you rate your journey?</h5>
+                
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" title="Excellent"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Good"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Average"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Poor"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Very Poor"><i class="fas fa-star"></i></label>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="review_text" class="form-label fw-bold text-dark">Tell us more about your trip</label>
+                <textarea class="form-control form-control-custom" id="review_text" name="review_text" rows="5" 
+                          placeholder="What did you like? How was the dynamic pricing?" required></textarea>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <button type="submit" class="btn btn-submit-review w-100 shadow-sm">
+                        <i class="fas fa-paper-plane me-2"></i> Submit My Review
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ url_for('tickets.booking_history') }}" class="btn btn-outline-secondary w-100 py-3" style="border-radius: 15px; font-weight: 600;">
+                        Maybe Later
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="text-center mt-4">
+        <p class="text-muted small"><i class="fas fa-shield-alt me-1"></i> Your feedback is anonymous and handled securely.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Flight Search{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center min-vh-100" style="background-image: url('/static/images/flight.jpg'); background-size: cover; background-position: center;">
+    <div class="card shadow-lg p-5" style="width:550px; border-top: 5px solid #ffc107; border-radius: 20px; background-color: rgba(255, 255, 255, 0.8);">
+        <h4 class="text-center mb-4 fw-bold text-dark">
+            <i class="bi bi-airplane-engines-fill text-warning"></i> FLIGHT SEARCH
+        </h4>
+        
+        <form method="POST">
+            <label class="small fw-bold text-muted mb-1">FROM AIRPORT</label>
+            <div class="input-group mb-3">
+                <span class="input-group-text bg-white"><i class="bi bi-airplane-takeoff text-primary"></i></span>
+                <input name="source" class="form-control" list="airports" placeholder="Origin City or Airport" required>
+            </div>
+
+            <label class="small fw-bold text-muted mb-1">TO AIRPORT</label>
+            <div class="input-group mb-3">
+                <span class="input-group-text bg-white"><i class="bi bi-airplane-landing text-success"></i></span>
+                <input name="destination" class="form-control" list="airports" placeholder="Destination City or Airport" required>
+            </div>
+
+            <datalist id="airports">
+                <option value="Chennai">Chennai International Airport</option>
+                <option value="Coimbatore">Coimbatore International Airport</option>
+                <option value="Madurai (IXM)">Madurai Airport</option>
+                <option value="Trichy (TRZ)">Tiruchirappalli International Airport</option>
+                <option value="Salem (SXV)">Salem Airport</option>
+                <option value="Tuticorin (TCR)">Thoothukudi Airport</option>
+                <option value="Bangalore (BLR)">Kempegowda International Airport</option>
+                <option value="Cochin (COK)">Cochin International Airport</option>
+                <option value="Hyderabad (HYD)">Rajiv Gandhi International Airport</option>
+                <option value="Mumbai (BOM)">Chhatrapati Shivaji Maharaj Airport</option>
+                <option value="Delhi (DEL)">Indira Gandhi International Airport</option>
+            </datalist>
+
+            <div class="row">
+                <div class="col-6">
+                    <label class="small fw-bold text-muted mb-1">CLASS</label>
+                    <select name="cabin_class" class="form-select mb-3">
+                        <option value="Economy">Economy</option>
+                        <option value="Premium Economy">Premium Economy</option>
+                        <option value="Business">Business</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="small fw-bold text-muted mb-1">TRAVEL DATE</label>
+                    <input type="date" name="travel_date" min="{{ today }}" class="form-control mb-4" required>
+                </div>
+            </div>
+
+            <button class="btn btn-warning w-100 fw-bold py-2 shadow-sm rounded-pill text-dark">
+                SEARCH FLIGHTS
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

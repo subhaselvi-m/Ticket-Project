@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Booking Summary{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:80vh;">
+
+    <div class="page-card text-center" style="width:520px;">
+        <h3 class="mb-3 text-success">Ticket Confirmed</h3>
+
+        <p>Your payment was successful.</p>
+
+        <div class="d-grid gap-3 mt-4">
+            <a href="/track" class="btn btn-secondary">
+                🚍 Track Journey
+            </a>
+
+            <a href="/download-ticket" class="btn btn-danger">
+                Download Ticket (PDF)
+            </a>
+        </div>
+
+        <a href="/mode" class="btn btn-link mt-3">⬅ Back to Dashboard</a>
+    </div>
+
+</div>
+{% endblock %}

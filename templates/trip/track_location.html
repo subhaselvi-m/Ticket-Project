@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Tracking - {{ vehicle.name }}</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #map { height: 500px; width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: #e0e0e0; }
+
+        /* Timeline Styling */
+        .timeline-container { position: relative; padding: 20px 0; }
+        .timeline-line {
+            position: absolute; left: 31px; top: 40px;
+            width: 4px; height: 80%; background: #e9ecef; z-index: 1;
+        }
+        .timeline-progress-line {
+            position: absolute; left: 31px; top: 40px;
+            width: 4px; height: 0%; background: #28a745; z-index: 2; transition: height 0.5s ease;
+        }
+        .timeline-item {
+            position: relative; display: flex; align-items: center;
+            margin-bottom: 50px; z-index: 3;
+        }
+        .dot {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: #fff; border: 4px solid #dee2e6;
+            margin-right: 20px; transition: all 0.4s ease;
+        }
+        .dot.completed { background: #28a745; border-color: #28a745; }
+        .dot.active { background: #ffc107; border-color: #ffc107; box-shadow: 0 0 15px rgba(255, 193, 7, 0.6); animation: pulse 1.5s infinite; }
+        
+        @keyframes pulse { 0% { transform: scale(0.9); } 70% { transform: scale(1.2); } 100% { transform: scale(0.9); } }
+        
+        .timeline-text b { display: block; font-size: 1.1rem; color: #333; }
+        .timeline-text small { color: #777; }
+
+        .header-card { border-radius: 15px; border: none; color: white; }
+        .bg-bus { background: #343a40; }
+        .bg-train { background: #c82333; }
+        .bg-flight { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="card header-card p-4 mb-4 bg-{{ mode }}">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div class="bg-white rounded-circle p-3 me-3 text-center" style="width:60px; height:60px; font-size: 24px;">
+                    {% if mode == 'bus' %}🚌{% elif mode == 'train' %}🚆{% else %}✈️{% endif %}
+                </div>
+                <div>
+                    <h2 class="mb-0 fw-bold">{{ vehicle.name }}</h2>
+                    <p class="mb-0 opacity-75">{{ vehicle.source }} to {{ vehicle.destination }}</p>
+                </div>
+            </div>
+            <div id="live-badge" class="badge bg-warning text-dark px-4 py-2 fs-6">ON JOURNEY</div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Live Map Tracking</h5>
+                    <span id="dist-text" class="text-muted small">Calculating...</span>
+                </div>
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold mb-4">Journey Timeline</h5>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    <div id="timeline-progress" class="timeline-progress-line"></div>
+
+                    <div class="timeline-item">
+                        <div class="dot completed"></div>
+                        <div class="timeline-text"><b>Booking Confirmed</b><small>Seat Reserved</small></div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div id="dot-2" class="dot"></div>
+                        <div class="timeline-text"><b>Departed</b><small>Left {{ vehicle.source }}</small></div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div id="dot-3" class="dot"></div>
+                        <div class="timeline-text"><b>On the Way</b><small>Real-time Moving</small></div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div id="dot-4" class="dot"></div>
+                        <div class="timeline-text"><b>Destination Reached</b><small>Arriving {{ vehicle.destination }}</small></div>
+                    </div>
+                </div>
+                <a href="/" class="btn btn-outline-dark w-100 mt-auto">Go to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const cityCoords = {
+        "Chennai": [13.0827, 80.2707],
+        "Coimbatore": [11.0168, 76.9558],
+        "Madurai": [9.9252, 78.1198],
+        "Tirunelveli": [8.7139, 77.7567],
+        "Trichy": [10.7905, 78.7047],
+        "Bangalore": [12.9716, 77.5946]
+    };
+
+    function getCleanCoords(name) {
+        for (let city in cityCoords) {
+            if (name.toLowerCase().includes(city.toLowerCase())) return cityCoords[city];
+        }
+        return [13.0827, 80.2707]; // Default Chennai
+    }
+
+    const start = getCleanCoords("{{ vehicle.source }}");
+    const end = getCleanCoords("{{ vehicle.destination }}");
+
+    // Initialize Map
+    const map = L.map('map').setView(start, 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    // Marker Icon
+    let iconUrl = "https://cdn-icons-png.flaticon.com/512/3448/3448339.png"; 
+    if("{{ mode }}" === "flight") iconUrl = "https://cdn-icons-png.flaticon.com/512/723/723955.png";
+    
+    const vehicleMarker = L.marker(start, {
+        icon: L.icon({ iconUrl: iconUrl, iconSize: [45, 45], iconAnchor: [22, 22] })
+    }).addTo(map);
+
+    let progress = 0;
+    // 3 SECONDS MOVEMENT LOGIC
+    const moveTimer = setInterval(() => {
+        progress += 5; // Increases by 5% every 3 seconds
+
+        const currentLat = start[0] + (end[0] - start[0]) * (progress / 100);
+        const currentLng = start[1] + (end[1] - start[1]) * (progress / 100);
+
+        vehicleMarker.setLatLng([currentLat, currentLng]);
+        map.panTo([currentLat, currentLng]);
+
+        // Timeline & Progress Updates
+        const timelineProgress = document.getElementById("timeline-progress");
+        timelineProgress.style.height = (progress * 0.8) + "%"; 
+
+        if (progress >= 10) { document.getElementById("dot-2").classList.add("completed"); }
+        if (progress > 30 && progress < 90) { document.getElementById("dot-3").classList.add("active"); }
+        if (progress >= 90) { 
+            document.getElementById("dot-3").classList.remove("active");
+            document.getElementById("dot-3").classList.add("completed");
+        }
+
+        if (progress >= 100) {
+            clearInterval(moveTimer);
+            document.getElementById("dot-4").classList.add("completed");
+            document.getElementById("live-badge").innerText = "ARRIVED";
+            document.getElementById("live-badge").className = "badge bg-success px-4 py-2 fs-6";
+        }
+    }, 3000); // 3000ms = 3 Seconds
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Track Journey</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+<style>
+body {
+    margin: 0;
+    background: #f2f2f2;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* PHONE FRAME */
+.phone {
+    width: 360px;
+    height: 700px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    overflow: hidden;
+    position: relative;
+}
+
+/* HEADER */
+.header {
+    background: #0d6efd;
+    color: white;
+    padding: 14px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* MAP */
+#map {
+    height: 560px;
+}
+
+/* BUTTON */
+.controls {
+    padding: 10px;
+    text-align: center;
+}
+
+button {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* BUS ICON */
+.vehicle {
+    font-size: 28px;
+    transform: translate(-50%, -50%);
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="header">🚌 Live Bus Tracking</div>
+    <div id="map"></div>
+
+    <div class="controls">
+        <button onclick="startBus()">▶ Start Bus</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+/* ================= MAP ================= */
+const map = L.map("map", {
+    zoomControl: false
+}).setView([11.5, 78], 6);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+/* ================= ROUTE ================= */
+const route = [
+    [11.0168, 76.9558], // Coimbatore
+    [11.5, 77.5],
+    [12.2, 78.5],
+    [13.0827, 80.2707] // Chennai
+];
+
+const polyline = L.polyline(route, {
+    color: "blue",
+    weight: 5
+}).addTo(map);
+
+map.fitBounds(polyline.getBounds());
+
+/* ================= BUS ICON ================= */
+const busIcon = L.divIcon({
+    html: `<div class="vehicle">🚌</div>`,
+    iconSize: [40, 40],
+    className: ""
+});
+
+let marker = L.marker(route[0], { icon: busIcon }).addTo(map);
+
+/* ================= MANUAL ANIMATION ================= */
+let i = 0, t = 0;
+let moving = false;
+
+function startBus() {
+    if (!moving) {
+        moving = true;
+        animate();
+    }
+}
+
+function animate() {
+    if (!moving || i >= route.length - 1) return;
+
+    const start = route[i];
+    const end = route[i + 1];
+
+    t += 0.01;
+
+    const lat = start[0] + (end[0] - start[0]) * t;
+    const lng = start[1] + (end[1] - start[1]) * t;
+
+    marker.setLatLng([lat, lng]);
+
+    if (t >= 1) {
+        t = 0;
+        i++;
+    }
+
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>

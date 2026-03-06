@@ -1,0 +1,195 @@
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: url("/static/images/bg.jpeg") no-repeat center center fixed;
+    background-size: cover;
+
+    animation: fadeIn 1.2s ease-in;
+}
+/* Intha CSS height nichayam irukkavendum */
+#map { 
+    height: 450px; 
+    width: 100%; 
+    border-radius: 15px; 
+}
+/* Steering Container - matches the image layout */
+.steering-container {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 35px;
+    height: 35px;
+    opacity: 0.6;
+    background-color: #f1f1f1; /* Light circle background */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.steering-container img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%); /* Making it professional grey */
+}
+
+/* Deck label adjustments */
+.deck-title {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+}
+/* Dark overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    background-color: #210660;
+    padding: 15px;
+}
+
+.navbar-brand {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ---------- CENTER CARD ---------- */
+.center-box {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: zoomIn 0.8s ease;
+}
+
+/* ---------- BUTTON ---------- */
+.btn-red {
+    background-color: #210660;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-red:hover {
+    background-color: #210660;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ---------- ADMIN DASHBOARD GRADIENTS ---------- */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.bg-gradient-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+.bg-gradient-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.bg-gradient-dark {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+/* Mobile devices (max-width: 480px) - covers iPhone 12 (390px) */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 8px;
+    }
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    .center-box {
+        width: 100%;
+        margin: 0;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .btn-red {
+        padding: 8px 16px;
+        font-size: 14px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #map {
+        height: 250px;
+    }
+
+    .steering-container {
+        width: 25px;
+        height: 25px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .deck-title {
+        font-size: 11px;
+        top: 8px;
+        left: 8px;
+    }
+
+    /* Additional mobile adjustments */
+    body {
+        background-attachment: scroll; /* Fix background on mobile */
+    }
+
+    .center-box h1, .center-box h2, .center-box h3 {
+        font-size: 1.2rem;
+    }
+
+    .center-box p {
+        font-size: 0.9rem;
+    }
+
+    .center-box input, .center-box select, .center-box textarea {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .center-box .btn {
+        font-size: 14px;
+    }
+}

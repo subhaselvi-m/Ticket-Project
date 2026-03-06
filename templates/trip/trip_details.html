@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg p-5" style="width:550px; border-radius: 20px;">
+
+        <h3 class="text-center mb-4 fw-bold text-dark">
+            {% if mode == 'train' %}Rail Ticket Booking{% else %}Trip Details{% endif %}
+        </h3>
+
+        <form method="POST" action="/trip-details">
+            <div class="mb-3">
+                <label class="small fw-bold text-muted">FROM</label>
+                <select name="source" class="form-select" required>
+                    <option value="">Select Source</option>
+                    {% if mode == 'train' %}
+                    <option value="Tuticorin (TN)" selected>Tuticorin (TN)</option>
+                    <option value="Tirunelveli (TEN)">Tirunelveli (TEN)</option>
+                    {% endif %}
+                    {% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="small fw-bold text-muted">TO</label>
+                <select name="destination" class="form-select" required>
+                    <option value="">Select Destination</option>
+                    {% if mode == 'train' %}
+                    <option value="Chennai Egmore (MS)" selected>Chennai Egmore (MS)</option>
+                    <option value="Tambaram (TBM)">Tambaram (TBM)</option>
+                    {% endif %}
+                    {% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}
+                </select>
+            </div>
+
+            {% if mode == 'train' %}
+            <div class="mb-3">
+                <label class="small fw-bold text-muted">QUOTA</label>
+                <select name="quota" class="form-select">
+                    <option value="GENERAL" selected>GENERAL</option>
+                    <option value="TATKAL">TATKAL</option>
+                    <option value="PREMIUM TATKAL">PREMIUM TATKAL</option>
+                </select>
+            </div>
+            {% endif %}
+
+            <div class="row">
+                <div class="col-6 mb-4">
+                    <label class="small fw-bold text-muted">Journey Date</label>
+                    <input type="date" name="travel_date" min="{{ today }}" class="form-control" required>
+                </div>
+            
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm" style="background-color: #210156; border: none;">
+                SEARCH {{ mode|upper }} →
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

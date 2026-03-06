@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Information | SmartFare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1e3a8a;
+            --sky: #3b82f6;
+            --soft-bg: #f1f5f9;
+        }
+
+        body { 
+            background-color: var(--soft-bg); 
+            font-family: 'Inter', system-ui, sans-serif; 
+        }
+
+        /* Wide Container */
+        .main-container {
+            max-width: 950px;
+            margin: 50px auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--navy) 0%, #1e40af 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin-bottom: -60px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.2);
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 30px;
+            padding: 80px 40px 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .passenger-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .passenger-card:hover {
+            border-color: var(--sky);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.05);
+        }
+
+        .passenger-number {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--sky);
+            color: white;
+            padding: 2px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .seat-badge {
+            background: var(--soft-bg);
+            color: var(--navy);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            border: 1px solid #cbd5e1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            padding: 12px;
+            border: 2px solid #f1f5f9;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--sky);
+            box-shadow: none;
+            background: white;
+        }
+
+        .bus-points-card {
+            background: #fff7ed;
+            border: 2px dashed #fdba74;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .btn-proceed {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-proceed:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+            color: white;
+        }
+
+        .btn-add-passenger {
+            background: var(--sky);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-add-passenger:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+
+        .train-mode .seat-badge {
+            display: none;
+        }
+    </style>
+</head>
+<body data-mode="{{ mode }}"{% if mode == 'train' %} class="train-mode"{% endif %}>
+
+<div class="container main-container">
+    <div class="page-header text-center">
+        <h2 class="fw-bold mb-2">
+            <i class="fas fa-user-check me-2"></i> Passenger Information
+        </h2>
+        <p class="opacity-75 mb-0 text-uppercase tracking-wider small font-monospace">
+            Booking for {{ mode }} • {% if mode == 'train' %}{{ seats|length }} Passenger(s){% else %}{{ seats|length }} Seat(s) Selected{% endif %}
+        </p>
+    </div>
+
+    <div class="form-section">
+        <form action="{{ url_for('booking.passenger_info') }}" method="POST">
+            
+            {% for seat in seats %}
+            <div class="passenger-card">
+                <span class="passenger-number">PASSENGER {{ loop.index }}</span>
+                
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name[]" class="form-control passenger-name" 
+                               placeholder="Enter passenger name" required 
+                               value="{{ passenger.name if loop.index == 1 else '' }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Age <span class="text-danger">*</span></label>
+                        <input type="number" name="age[]" class="form-control passenger-age" 
+                               placeholder="Age" min="1" max="120" required 
+                               value="{{ passenger.age if loop.index == 1 else '' }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Gender <span class="text-danger">*</span></label>
+                        <select name="gender[]" class="form-select passenger-gender" required>
+                            <option value="Male" {% if passenger.gender == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if passenger.gender == 'Female' %}selected{% endif %}>Female</option>
+                            <option value="Other" {% if passenger.gender == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Seat</label>
+                        <span class="badge bg-primary fs-6 d-block">{{ seat }}</span>
+                        <input type="hidden" name="seat[]" value="{{ seat }}">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            {% if mode == 'train' %}
+            <div class="text-center">
+                <button type="button" id="add-passenger-btn" class="btn btn-add-passenger">
+                    <i class="fas fa-plus me-2"></i>Add Passenger
+                </button>
+            </div>
+            {% endif %}
+
+            {% if mode == 'bus' %}
+            <div class="bus-points-card mb-4 shadow-sm">
+                <h5 class="fw-bold mb-3 text-dark"><i class="fas fa-map-marker-alt me-2 text-warning"></i>Boarding & Dropping</h5>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Pick-up from {{ session.get('source') }}</label>
+                        <select name="pickup" class="form-select border-warning-subtle" required>
+                            {% for stop in pickup_stops %}
+                            <option value="{{ stop }}">{{ stop }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Drop-off at {{ session.get('destination') }}</label>
+                        <select name="drop" class="form-select border-warning-subtle" required>
+                            {% for stop in drop_stops %}
+                            <option value="{{ stop }}">{{ stop }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="mt-5">
+                <button type="submit" class="btn btn-proceed w-100 shadow">
+                    Confirm & Proceed to Payment <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+                <p class="text-center mt-3 text-muted small">
+                    <i class="fas fa-lock me-1"></i> Your information is securely encrypted
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to handle booking ID fetch
+    function setupBookingIdFetch(card) {
+        const bookingIdInput = card.querySelector('.booking-id-input');
+        const nameInput = card.querySelector('.passenger-name');
+        const ageInput = card.querySelector('.passenger-age');
+        const genderSelect = card.querySelector('.passenger-gender');
+
+        if (bookingIdInput) {
+            bookingIdInput.addEventListener('input', function() {
+                let bookingId = this.value.trim();
+                if (bookingId.length >= 1) {
+                    fetch(`/get_passenger_details/${bookingId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            nameInput.value = data.name;
+                            ageInput.value = data.age;
+                            genderSelect.value = data.gender;
+                        } else {
+                            // Clear fields if invalid
+                            nameInput.value = "";
+                            ageInput.value = "";
+                            genderSelect.value = "Male";
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching passenger details:', error);
+                    });
+                }
+            });
+        }
+    }
+
+    // Setup for all passenger cards
+    document.querySelectorAll('.passenger-card').forEach(card => {
+        setupBookingIdFetch(card);
+    });
+});
+</script>
+</body>
+</html>

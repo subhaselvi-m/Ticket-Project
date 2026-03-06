@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Passenger Details | SmartFare{% endblock %}
+
+{% block content %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-blue: #1e3a8a;
+        --accent-blue: #3b82f6;
+    }
+
+    /* Background image with overlay */
+    .bg-wrapper {
+        min-height: 100vh;
+        background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), url('/static/images/passanger.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
+
+    /* Elegant Glassmorphism Card */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 30px;
+        padding: 50px;
+        width: 100%;
+        max-width: 650px; /* Increased width */
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-title {
+        color: var(--primary-blue);
+        font-weight: 800;
+        font-size: 1.8rem;
+        letter-spacing: -0.5px;
+    }
+
+    .input-group-text {
+        background: transparent;
+        border-right: none;
+        color: var(--accent-blue);
+        border-radius: 12px 0 0 12px;
+        padding-left: 15px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 12px;
+        padding: 12px 15px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        transition: all 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        background: #fff;
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    .with-icon {
+        border-left: none;
+        border-radius: 0 12px 12px 0 !important;
+    }
+
+    .btn-next {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 15px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        margin-top: 20px;
+    }
+
+    .btn-next:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        color: white;
+    }
+
+    .label-text {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-bottom: 8px;
+        display: block;
+    }
+</style>
+
+<div class="bg-wrapper">
+    <div class="glass-card">
+        <div class="text-center mb-5">
+            <div class="mb-3">
+                <i class="fas fa-id-card fa-3x text-primary"></i>
+            </div>
+            <h2 class="form-title">Passenger Information</h2>
+            <p class="text-muted">Please fill in the primary passenger details to continue.</p>
+        </div>
+
+        <form method="post" action="/passenger-details">
+            
+            <div class="mb-4">
+                <label class="label-text">FULL NAME</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" name="name" class="form-control with-icon" placeholder="Enter full name" required>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="label-text">AGE</label>
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text"><i class="fas fa-birthday-cake"></i></span>
+                        <input type="number" name="age" class="form-control with-icon" placeholder="Age" required min="1" max="100">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="label-text">GENDER</label>
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                        <select name="gender" class="form-select with-icon" required>
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="label-text">PHONE NUMBER</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input type="text" name="phone" class="form-control with-icon" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="label-text">ADDRESS</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                    <textarea name="address" class="form-control with-icon" placeholder="Residential Address" rows="2" required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-next w-100 shadow">
+                Next Step <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-muted"><i class="fas fa-lock me-1"></i> Your data is processed securely</small>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
